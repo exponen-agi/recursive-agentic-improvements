@@ -19,6 +19,9 @@ jobs:
   test:
     name: ${{ matrix.framework }} (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    # A hung test (e.g. an agent retrying a broken mock forever) fails here
+    # instead of running until GitHub's 6-hour default limit.
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
