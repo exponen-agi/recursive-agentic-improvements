@@ -13,10 +13,10 @@ Developers and collaborators can use these examples to:
 
 | Framework | Verified Version | Showcase Path | Run Command |
 |---|---|---|---|
-| **Agno** | 3.1.12 | `tests/agno/` | `python -m tests.agno.agent_test` |
-| **CrewAI** | 1.15.34 | `tests/crewai/` | `python -m tests.crewai.main` |
-| **LangGraph** | 1.2.19 | `tests/langgraph/` | `python -m tests.langgraph.run` |
-| **Google ADK** | 2.13.0 | `tests/google_adk/` | `python -m tests.google_adk.run` |
+| **Agno** | 3.2.1 | `tests/agno/` | `python -m tests.agno.agent_test` |
+| **CrewAI** | 1.15.44 | `tests/crewai/` | `python -m tests.crewai.main` |
+| **LangGraph** | 1.2.24 | `tests/langgraph/` | `python -m tests.langgraph.run` |
+| **Google ADK** | 2.15.0 | `tests/google_adk/` | `python -m tests.google_adk.run` |
 
 ---
 
@@ -73,6 +73,23 @@ uv sync
 uv run python -m tests.google_adk.run
 uv run pytest
 ```
+
+---
+
+### How the CrewAI test fakes the model
+
+The CrewAI tests never call OpenAI. A small `FakeOpenAI` helper in `tests/crewai/test_crewai.py` replaces the **network call** (`httpx.Client.send`) and returns a real Chat Completions JSON reply. CrewAI and the OpenAI SDK run exactly as in production; only the network is fake.
+
+```mermaid
+flowchart LR
+    A["crew.kickoff()"] --> B["CrewAI agent"]
+    B --> C["OpenAI SDK<br/>(any internal method)"]
+    C --> D["httpx.Client.send"]
+    D -. "patched in tests" .-> E["FakeOpenAI<br/>returns JSON reply"]
+    E --> C
+```
+
+Why at the network layer: CrewAI changes which OpenAI SDK method it calls (for example `create` vs `with_raw_response.create`). A mock on one SDK method then stops working, CrewAI retries the failing call forever, and the test hangs. The network layer stays the same, so this fake keeps working. If an agent asks for more replies than the test planned, `FakeOpenAI` fails at once with `unexpected extra LLM call` instead of hanging.
 
 ---
 
