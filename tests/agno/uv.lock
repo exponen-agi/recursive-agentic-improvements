@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.12' and sys_platform == 'emscripten'",
@@ -8,7 +8,7 @@ resolution-markers = [
 
 [[package]]
 name = "agno"
-version = "3.2.1"
+version = "3.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "agnoctl" },
@@ -22,9 +22,9 @@ dependencies = [
     { name = "rich" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/78/b3/85f3577178c27ebd66d79e9c63d0e1f2115bba756ddb768b45ca3606e3fd/agno-3.2.1.tar.gz", hash = "sha256:d5be3f4511a532d71301c45c956f5316e7a5d0ae465e1e39a2d0b9e8d93f0882", size = 4569987, upload-time = "2026-11-17T17:06:52.221Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0d/4d/801bd536c808118e02992951c47558b6801e80b5b41f26ae5485c6024706/agno-3.3.1.tar.gz", hash = "sha256:173cbcad6bc0f8a6f81b08bfbd2d17206be1bb6c96688e4ce26c70fcdb413f69", size = 4954946, upload-time = "2026-12-07T14:11:21.588Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/63/10/4557be57feb932886e4d99f18354a71b2113868aa3f4553bcd8f165705c6/agno-3.2.1-py3-none-any.whl", hash = "sha256:9d34f753761647fe44604389e6709df0a318a63e8bb1f994ac2bee129b926ade", size = 5138067, upload-time = "2026-11-17T17:06:48.794Z" },
+    { url = "https://files.pythonhosted.org/packages/11/9e/acbeebc52cd5c2cddc716493260ddfe79685528dc957f2e85b51d329c03f/agno-3.3.1-py3-none-any.whl", hash = "sha256:dc4f5cd36c6d87800a085e0a14d0e02aace40bd7bc40f08b055a47a3e8b333e0", size = 5544732, upload-time = "2026-12-07T14:11:18.963Z" },
 ]
 
 [[package]]
@@ -40,7 +40,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "agno", specifier = "==3.2.1" },
+    { name = "agno", specifier = "==3.3.1" },
     { name = "openai" },
     { name = "pytest" },
     { name = "sqlalchemy", extras = ["asyncio"] },
