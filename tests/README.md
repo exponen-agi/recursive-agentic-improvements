@@ -91,6 +91,18 @@ flowchart LR
 
 Why at the network layer: CrewAI changes which OpenAI SDK method it calls (for example `create` vs `with_raw_response.create`). A mock on one SDK method then stops working, CrewAI retries the failing call forever, and the test hangs. The network layer stays the same, so this fake keeps working. If an agent asks for more replies than the test planned, `FakeOpenAI` fails at once with `unexpected extra LLM call` instead of hanging.
 
+### Old imports check (`tests/test_doc_imports.py`)
+
+Frameworks sometimes move or remove an import. For example, Agno 2.0 removed `agno.knowledge.pdf` and `agno.embedder`. A doc that still shows the old line gives every reader broken code.
+
+This test reads every file in `docs/` and `.claude/commands/`. It fails if a file contains an import from its `REMOVED` list, and the error message names the import to use instead. When a framework moves an import, fix the docs and add the old line to `REMOVED`, so it cannot come back.
+
+The same command works on macOS, Linux and Windows. Run it from the repository root:
+
+```bash
+uv run --no-project --with pytest pytest tests/test_doc_imports.py -v
+```
+
 ---
 
 ### Continuous Integration

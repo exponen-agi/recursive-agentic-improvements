@@ -1,6 +1,6 @@
 # Agno Chatbot — Create New Agent
 
-<!-- Validated against: agno==2.9.0 — 2026-09-10 -->
+<!-- Validated against: agno==3.3.1 — 2026-12-13 -->
 
 Create a stateful, multi-turn conversational agent using the Agno framework. This guide covers everything from project structure to smoke tests.
 
@@ -137,12 +137,12 @@ from agno.tools.duckduckgo import DuckDuckGoTools
 tools = [DuckDuckGoTools()]
 
 # Knowledge base (PDF, URLs, text)
-from agno.knowledge.pdf import PDFKnowledgeBase
-from agno.vectordb.pgvector import PgVector
-knowledge = PDFKnowledgeBase(
-    path="data/docs/",
+from agno.knowledge.knowledge import Knowledge
+from agno.vectordb.pgvector import PgVector  # pip install pgvector psycopg
+knowledge = Knowledge(
     vector_db=PgVector(table_name="<slug>_kb", db_url="postgresql://..."),
 )
+knowledge.insert(path="data/docs/")  # pass knowledge=knowledge to Agent(...)
 
 # Calculator
 from agno.tools.calculator import CalculatorTools

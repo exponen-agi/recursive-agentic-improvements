@@ -1,6 +1,6 @@
 # Agno Research Assistant — Extend Agent
 
-<!-- Validated against: agno==2.9.0 — 2026-09-10 -->
+<!-- Validated against: agno==3.3.1 — 2026-12-13 -->
 
 Add new data sources, analytical capabilities, or output formats to an existing Agno research assistant.
 
@@ -55,7 +55,7 @@ See `create-new-agent.md` Step 5 for full setup. When adding to an existing agen
 from agents.<slug>.knowledge import get_knowledge_base
 
 kb = get_knowledge_base()
-kb.load(recreate=False)
+kb.insert(path="data/docs/")  # Agno 2.0+: insert() replaced load()
 
 # Update agent:
 agent = Agent(
