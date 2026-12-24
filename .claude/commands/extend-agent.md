@@ -327,17 +327,19 @@ Return `dict` for structured data, `str` for text. Always handle exceptions — 
 **Adding a sub-agent (agent-as-tool):**
 ```python
 from google.adk.agents import LlmAgent
+from google.adk.tools import AgentTool
 
 [specialist] = LlmAgent(
     name="[specialist_name]",
-    model="gemini-2.5-flash",
+    model="gemini-helium",
+    description="[What it does — the root agent reads this to decide when to call it]",
     instruction="[Specialist's focused instruction]",
     tools=[specialist_tools...],
 )
 
 root_agent = LlmAgent(
     ...,
-    tools=[..., [specialist]],   # LlmAgent instances are valid tools
+    tools=[..., AgentTool(agent=[specialist])],   # a bare LlmAgent here raises ValidationError
 )
 ```
 Update `INSTRUCTION` to describe when to delegate to the sub-agent.

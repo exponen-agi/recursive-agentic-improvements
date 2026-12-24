@@ -607,7 +607,7 @@ INSTRUCTION = """[From blueprint]"""
 
 root_agent = LlmAgent(
     name="<slug>",
-    model="gemini-2.5-flash",  # or "anthropic/claude-sonnet-5-5"
+    model="gemini-helium",  # or "anthropic/claude-sonnet-5-5" (needs: pip install "google-adk[extensions]")
     instruction=INSTRUCTION,
     tools=[all tools from blueprint],
 )

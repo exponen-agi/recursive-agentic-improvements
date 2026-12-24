@@ -2,7 +2,11 @@ import pytest
 import time
 import asyncio
 from unittest.mock import patch, MagicMock
+from google.adk.agents import LlmAgent
 from google.adk.models.llm_response import LlmResponse
+from google.adk.runners import Runner
+from google.adk.sessions import InMemorySessionService
+from google.adk.tools import AgentTool
 from google.genai import types
 from tests.google_adk.agent import root_agent as adk_agent, fetch_weather
 from tests.google_adk.run import run_agent
@@ -11,7 +15,7 @@ from tests.google_adk.run import run_agent
 def test_google_adk_agent_static():
     """Verify static structural properties of the Google ADK weather agent."""
     assert adk_agent.name == "weather_agent"
-    assert adk_agent.model == "gemini-2.5-flash"
+    assert adk_agent.model == "gemini-helium"
     assert len(adk_agent.tools) == 1
     assert adk_agent.tools[0].__name__ == "fetch_weather"
     assert "weather assistant" in adk_agent.instruction.lower()
@@ -144,3 +148,37 @@ async def test_google_adk_runner_edge_case():
         
         assert "not found" in response.lower()
         assert latency > 0
+
+def _specialist():
+    return LlmAgent(name="specialist", model="gemini-helium", description="Answers sums.", instruction="Answer.")
+
+@pytest.mark.static
+def test_bare_agent_is_rejected_as_tool():
+    """A bare LlmAgent in tools=[...] fails, so the skills must wrap it in AgentTool."""
+    with pytest.raises(ValueError, match="cannot be used directly as a tool"):
+        LlmAgent(name="root", model="gemini-helium", tools=[_specialist()])
+
+@pytest.mark.behavioral
+@pytest.mark.asyncio
+async def test_agent_tool_calls_specialist():
+    """root calls the specialist through AgentTool, then answers with the specialist's result."""
+    root = LlmAgent(name="root", model="gemini-helium", tools=[AgentTool(agent=_specialist())])
+    replies = iter([
+        types.Part(function_call=types.FunctionCall(name="specialist", args={"request": "2+2"}, id="c1")),
+        types.Part(text="four"),            # reply from the specialist
+        types.Part(text="The answer is four."),  # final reply from root
+    ])
+
+    async def fake_model(*args, **kwargs):
+        yield LlmResponse(content=types.Content(role="model", parts=[next(replies)]))
+
+    sessions = InMemorySessionService()
+    session = await sessions.create_session(app_name="t", user_id="u")
+    runner = Runner(app_name="t", agent=root, session_service=sessions)
+    message = types.Content(role="user", parts=[types.Part(text="2+2?")])
+    with patch("google.adk.models.google_llm.Gemini.generate_content_async", new=fake_model):
+        events = [e async for e in runner.run_async(user_id="u", session_id=session.id, new_message=message)]
+
+    results = [r.response for e in events for r in e.get_function_responses()]
+    assert results == [{"result": "four"}]
+    assert events[-1].content.parts[0].text == "The answer is four."

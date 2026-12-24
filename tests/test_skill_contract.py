@@ -57,3 +57,30 @@ def test_crewai_scaffold_uses_classic_layout():
     for line in _text(ROOT / ".claude" / "commands" / "create-agent.md").splitlines():
         if line.startswith("crewai create crew"):
             assert "--classic" in line
+
+
+# Gemini models that Google deprecated. Since 2026-12-01 calls to them run on a different model.
+# https://ai.google.dev/gemini-api/docs/deprecations
+RETIRED_GEMINI = re.compile(r"""["']gemini-(?:1\.\d|2\.0|2\.5)-(?:flash|pro)["']""")
+ADK_FILES = [*SKILLS, *sorted((ROOT / "docs" / "google-adk").rglob("*.md")), ROOT / "tests" / "google_adk" / "agent.py"]
+
+
+@pytest.mark.parametrize("path", ADK_FILES, ids=lambda p: p.relative_to(ROOT).as_posix())
+def test_no_retired_gemini_model(path):
+    found = RETIRED_GEMINI.findall(_text(path))
+    assert not found, f"retired model {found}; use \"gemini-helium\" (see the Gemini deprecations page)"
+
+
+def test_adk_sub_agent_uses_agent_tool():
+    # ADK raises ValidationError when an LlmAgent is put in tools=[...] without AgentTool.
+    text = _text(ROOT / ".claude" / "commands" / "extend-agent.md")
+    assert "from google.adk.tools import AgentTool" in text
+    assert "AgentTool(agent=[specialist])" in text
+
+
+def test_adk_mcp_guide_uses_current_api():
+    # MCPToolset.from_server() was removed from ADK; McpToolset goes straight into tools=[...].
+    code = "\n".join(re.findall(r"```python\n(.*?)```", _text(
+        ROOT / "docs" / "google-adk" / "tool-using-agent" / "extend-agent.md"), re.S))
+    assert "from_server" not in code
+    assert "McpToolset(" in code

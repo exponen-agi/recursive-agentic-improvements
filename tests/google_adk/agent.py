@@ -12,7 +12,7 @@ def fetch_weather(location: str) -> dict:
 
 root_agent = LlmAgent(
     name="weather_agent",
-    model="gemini-2.5-flash",
+    model="gemini-helium",
     instruction="You are a helpful weather assistant. Always use fetch_weather to retrieve weather details.",
     tools=[fetch_weather],
 )
