@@ -37,6 +37,7 @@ root_agent = LlmAgent(
                     command="npx",
                     args=["-y", "@modelcontextprotocol/server-filesystem", ALLOWED_PATH],
                 ),
+                timeout=60,  # seconds; the default is 5, too short for the first npx download
             ),
             tool_filter=["read_file", "list_directory"],  # expose only the tools you need
         ),
