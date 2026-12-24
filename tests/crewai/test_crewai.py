@@ -32,8 +32,8 @@ def test_crewai_crew_structure(crew_instance):
     assert writer.allow_delegation is False
     
     # Model ID verification (check the LLM name or configuration)
-    assert "gpt-4o-mini" in str(researcher.llm) or "gpt-4o-mini" in getattr(researcher, "llm_config", {}).get("model", "")
-    assert "gpt-4o-mini" in str(writer.llm) or "gpt-4o-mini" in getattr(writer, "llm_config", {}).get("model", "")
+    assert "gpt-6-luna" in str(researcher.llm) or "gpt-6-luna" in getattr(researcher, "llm_config", {}).get("model", "")
+    assert "gpt-6-luna" in str(writer.llm) or "gpt-6-luna" in getattr(writer, "llm_config", {}).get("model", "")
     
     # Tool registry verification (no tools are registered)
     assert len(researcher.tools or []) == 0
@@ -85,7 +85,7 @@ class FakeOpenAI:
             "id": f"chatcmpl-test-{self.call_count}",
             "object": "chat.completion",
             "created": 0,
-            "model": "gpt-4o-mini",
+            "model": "gpt-6-luna",
             "choices": [{
                 "index": 0,
                 "finish_reason": "stop",

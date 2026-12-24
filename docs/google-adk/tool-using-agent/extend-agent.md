@@ -1,6 +1,6 @@
 # Google ADK Tool-Using Agent — Extend Agent
 
-<!-- Validated against: google-adk==2.9.1 — 2026-09-17 -->
+<!-- Validated against: google-adk==2.15.1 — 2026-12-24 (model names, sub-agent, MCP and LiteLLM snippets) -->
 
 Add new tools, MCP server integrations, or sub-agents to an existing ADK tool-using agent.
 
@@ -20,33 +20,32 @@ Connect the agent to any MCP-compatible server:
 
 ```python
 # <agent_slug>/agent.py
-import asyncio
-from google.adk.tools.mcp_tool.mcp_toolset import MCPToolset, StdioServerParameters
+from google.adk.agents import LlmAgent
+from google.adk.tools.mcp_tool import McpToolset, StdioConnectionParams
+from mcp import StdioServerParameters
 
-async def get_agent():
-    """Build agent with MCP tools (async because MCP connection is async)."""
-    mcp_tools, exit_stack = await MCPToolset.from_server(
-        connection_params=StdioServerParameters(
-            command="npx",
-            args=["-y", "@modelcontextprotocol/server-filesystem", "/tmp"],
-        )
-    )
-    from google.adk.agents import LlmAgent
-    agent = LlmAgent(
-        name="<agent_slug>",
-        model="gemini-2.5-flash",
-        instruction=INSTRUCTION,
-        tools=[*mcp_tools],  # spread MCP tools into the tools list
-    )
-    return agent, exit_stack
+ALLOWED_PATH = "<absolute-path-to-a-folder>"  # the server can only read inside this folder
 
-# In run.py:
-async def main():
-    agent, exit_stack = await get_agent()
-    async with exit_stack:
-        # run agent here
-        pass
+root_agent = LlmAgent(
+    name="<agent_slug>",
+    model="gemini-helium",
+    instruction=INSTRUCTION,
+    tools=[
+        McpToolset(
+            connection_params=StdioConnectionParams(
+                server_params=StdioServerParameters(
+                    command="npx",
+                    args=["-y", "@modelcontextprotocol/server-filesystem", ALLOWED_PATH],
+                ),
+                timeout=60,  # seconds; the default is 5, too short for the first npx download
+            ),
+            tool_filter=["read_file", "list_directory"],  # expose only the tools you need
+        ),
+    ],
+)
 ```
+
+Install the MCP extra first: `pip install "google-adk[mcp]"`. ADK opens the connection when the agent first needs it, so `run.py` does not change. (Older guides use `MCPToolset.from_server(...)`. That method no longer exists.)
 
 Update `INSTRUCTION` to describe the MCP server's capabilities.
 
@@ -98,7 +97,7 @@ from google.adk.agents import LlmAgent
 
 data_analyst = LlmAgent(
     name="data_analyst",
-    model="gemini-2.5-pro",
+    model="gemini-4-carbon",
     instruction="""You are a data analyst. Given raw data, perform statistical analysis
     and produce clear insights. Always provide: mean, median, range, and 3 key insights.
     Format output as a structured report.""",
@@ -107,7 +106,7 @@ data_analyst = LlmAgent(
 
 root_agent = LlmAgent(
     name="<agent_slug>",
-    model="gemini-2.5-flash",
+    model="gemini-helium",
     instruction=INSTRUCTION,
     tools=[fetch_user_data, update_user_plan],
     sub_agents=[data_analyst],  # add specialist
@@ -135,7 +134,7 @@ class ActionResult(BaseModel):
 
 root_agent = LlmAgent(
     name="<agent_slug>",
-    model="gemini-2.5-flash",
+    model="gemini-helium",
     instruction=INSTRUCTION,
     tools=[fetch_user_data, update_user_plan],
     output_schema=ActionResult,

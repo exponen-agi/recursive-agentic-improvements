@@ -1,6 +1,6 @@
 # Google ADK Chatbot — Create New Agent
 
-<!-- Validated against: google-adk==2.9.1 — 2026-09-17 -->
+<!-- Validated against: google-adk==2.15.1 — 2026-12-24 (model names, sub-agent, MCP and LiteLLM snippets) -->
 
 Create a stateful conversational agent using Google's Agent Development Kit (ADK). ADK is optimised for Gemini models but supports any provider through LiteLLM.
 
@@ -153,13 +153,13 @@ INSTRUCTION = """..."""  # from Step 3
 
 root_agent = LlmAgent(
     name="<agent_slug>",
-    model="gemini-2.5-flash",  # or "gemini-2.0-flash", "gemini-2.5-pro"
+    model="gemini-helium",  # or "gemini-4-neon", "gemini-4-carbon"
     instruction=INSTRUCTION,
     tools=[
         get_current_time,
         search_web,
     ],
-    # Optional: for non-Gemini models via LiteLLM:
+    # Optional: for non-Gemini models via LiteLLM (pip install "google-adk[extensions]"):
     # model="anthropic/claude-sonnet-5-5",
 )
 ```
@@ -168,9 +168,11 @@ root_agent = LlmAgent(
 
 | Model | Speed | Cost | Capability |
 |---|---|---|---|
-| `gemini-2.5-flash` | Fast | Low | Good for chatbots |
-| `gemini-2.5-pro` | Medium | Higher | Best for complex reasoning |
+| `gemini-helium` | Fast | Low (has a free tier) | Good for chatbots |
+| `gemini-4-carbon` | Slower | Higher (paid tier only) | Best for complex reasoning |
 | `anthropic/claude-sonnet-5-5` | Medium | Medium | Excellent instruction following |
+
+> **Still using `gemini-2.5-flash` or `gemini-2.5-pro`?** Google deprecated both. Since December 1, 2026, calls to them are sent to a different model, at that model's price. Change the model name in `agent.py` and run your probes again. See [Gemini deprecations](https://ai.google.dev/gemini-api/docs/deprecations).
 
 ---
 

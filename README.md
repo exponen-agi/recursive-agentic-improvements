@@ -12,7 +12,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-skills-D97757)](https://claude.com/claude-code)
 [![Frameworks](https://img.shields.io/badge/frameworks-Agno%20%7C%20CrewAI%20%7C%20LangGraph%20%7C%20Google%20ADK-blue)](#supported-frameworks)
 
-[Landing page](https://cloudbloqavi.github.io/recursive-agentic-improvements/) ·
+[Landing page](https://exponen-agi.github.io/recursive-agentic-improvements/) ·
 [Quickstart](QUICKSTART.md) ·
 [Contributing](CLAUDE.md) ·
 [Security](SECURITY.md)
@@ -115,7 +115,7 @@ flowchart TD
     E -.->|last resort| Z
 ```
 
-An interactive version is on the [landing page](https://cloudbloqavi.github.io/recursive-agentic-improvements/#fallback).
+An interactive version is on the [landing page](https://exponen-agi.github.io/recursive-agentic-improvements/#fallback).
 
 ---
 

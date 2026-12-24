@@ -7,7 +7,7 @@ researcher:
     You are an expert researcher skilled in extracting key facts.
   verbose: true
   allow_delegation: false
-  llm: openai/gpt-4o-mini
+  llm: openai/gpt-6-luna
 
 writer:
   role: >
@@ -18,4 +18,4 @@ writer:
     You are a professional writer who can translate complex research into concise summaries.
   verbose: true
   allow_delegation: false
-  llm: openai/gpt-4o-mini
+  llm: openai/gpt-6-luna
