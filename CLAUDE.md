@@ -143,7 +143,7 @@ flowchart TD
     E -.->|used as last resort| Z
 ```
 
-An interactive version of this diagram is on the [live landing page, "Fallback Chain" section](https://cloudbloqavi.github.io/recursive-agentic-improvements/#fallback).
+An interactive version of this diagram is on the [live landing page, "Fallback Chain" section](https://exponen-agi.github.io/recursive-agentic-improvements/#fallback).
 
 **Note on MCP transport:** the MCP spec's 2026-07-28 revision moved the default transport to stateless streamable HTTP. A server built before that revision may stop responding under a client that assumes the new default. Treat a server that errors or times out as "unavailable" and fall through to the next step in the chain — do not treat it as a hard blocker.
 
