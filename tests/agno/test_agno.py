@@ -17,7 +17,8 @@ def test_agno_agent_static(agno_agent):
     """Verify static structural properties of the Agno calculator agent."""
     assert agno_agent.name == "calculator-agent"
     assert agno_agent.description == "You are a simple calculator assistant."
-    assert agno_agent.model.id == "gpt-4o-mini"
+    assert agno_agent.model.id == "gpt-6-luna"
+    assert agno_agent.model.reasoning_effort == "none"  # required for tools on Chat Completions
     
     # Verify tool schema details (parameter types and docstrings)
     assert len(agno_agent.tools) == 1
