@@ -78,4 +78,4 @@ jobs:
         uses: astral-sh/setup-uv@v7
 
       - name: Run version sync test
-        run: uv run --no-project --with pytest pytest tests/test_version_sync.py tests/test_skill_contract.py -v
+        run: uv run --no-project --with pytest pytest tests/test_version_sync.py tests/test_skill_contract.py tests/test_doc_imports.py -v

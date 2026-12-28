@@ -1,6 +1,6 @@
 # LangGraph Multi-Agent Supervisor — Extend Agent
 
-<!-- Validated against: langgraph==1.2.11 — 2026-09-10 -->
+<!-- Validated against: langgraph==1.2.25 — 2026-12-13 -->
 
 Add new specialist agents, better state management, or parallel execution to a LangGraph multi-agent supervisor.
 
@@ -20,7 +20,7 @@ Add new specialist agents, better state management, or parallel execution to a L
 Run multiple agents simultaneously instead of sequentially:
 
 ```python
-from langgraph.constants import Send
+from langgraph.types import Send
 
 def supervisor_parallel(state: SupervisorState) -> list[Send]:
     """Fan out to multiple agents in parallel."""
