@@ -20,7 +20,7 @@ def test_langgraph_graph_structure():
     assert "__start__" in langgraph_graph.nodes
     
     # Model configuration checks
-    assert langgraph_model.model_name == "gpt-4o-mini"
+    assert langgraph_model.model_name == "gpt-6-luna"
     
     # Checkpointer/Memory configurations check
     assert langgraph_graph.checkpointer is not None

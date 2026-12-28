@@ -9,7 +9,7 @@ load_dotenv()
 
 SYSTEM_PROMPT = "You are a helpful assistant. Always use the multiply_numbers tool to calculate products."
 api_key = os.getenv("OPENAI_API_KEY", "mock-key")
-model = ChatOpenAI(model="gpt-4o-mini", api_key=api_key)
+model = ChatOpenAI(model="gpt-6-luna", api_key=api_key)
 graph = create_agent(
     model=model,
     tools=[multiply_numbers],

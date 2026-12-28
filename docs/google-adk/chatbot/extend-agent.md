@@ -1,6 +1,6 @@
 # Google ADK Chatbot — Extend Agent
 
-<!-- Validated against: google-adk==2.9.1 — 2026-09-17 -->
+<!-- Validated against: google-adk==2.15.1 — 2026-12-24 (model names, sub-agent, MCP and LiteLLM snippets) -->
 
 Add new tools, sub-agents, or capabilities to an existing Google ADK chatbot.
 
@@ -60,7 +60,7 @@ from google.adk.agents import LlmAgent
 # Specialist sub-agent
 search_specialist = LlmAgent(
     name="search_specialist",
-    model="gemini-2.5-flash",
+    model="gemini-helium",
     instruction="""You are a web search specialist.
     Given a query, perform a targeted web search and return a structured summary.
     Always include source URLs.""",
@@ -70,7 +70,7 @@ search_specialist = LlmAgent(
 # Main chatbot with sub-agent
 root_agent = LlmAgent(
     name="<agent_slug>",
-    model="gemini-2.5-pro",
+    model="gemini-4-carbon",
     instruction=INSTRUCTION,
     sub_agents=[search_specialist],
     tools=[get_current_time],
@@ -105,7 +105,7 @@ def before_model_callback(
 
 root_agent = LlmAgent(
     name="<agent_slug>",
-    model="gemini-2.5-flash",
+    model="gemini-helium",
     instruction=INSTRUCTION,
     tools=[get_current_time, search_web],
     before_model_callback=before_model_callback,
@@ -123,7 +123,7 @@ from google.adk.tools import google_search
 
 root_agent = LlmAgent(
     name="<agent_slug>",
-    model="gemini-2.5-flash",
+    model="gemini-helium",
     instruction=INSTRUCTION,
     tools=[
         google_search,  # built-in ADK tool for Google Search grounding
@@ -149,7 +149,7 @@ root_agent = LlmAgent(
 )
 ```
 
-Ensure `ANTHROPIC_API_KEY` is set. The `instruction` format remains identical.
+Install the LiteLLM extra first: `pip install "google-adk[extensions]"`. Without it, ADK fails with `Model anthropic/... not found`. Ensure `ANTHROPIC_API_KEY` is set. The `instruction` format remains identical.
 
 ---
 

@@ -1,6 +1,6 @@
 # Google ADK Tool-Using Agent — Create New Agent
 
-<!-- Validated against: google-adk==2.9.1 — 2026-09-17 -->
+<!-- Validated against: google-adk==2.15.1 — 2026-12-24 (model name) -->
 
 Create an ADK agent that heavily relies on tools to accomplish structured tasks: data retrieval, API integration, code execution, or workflow automation.
 
@@ -177,7 +177,7 @@ INSTRUCTION = """..."""  # from Step 4
 
 root_agent = LlmAgent(
     name="<agent_slug>",
-    model="gemini-2.5-flash",
+    model="gemini-helium",
     instruction=INSTRUCTION,
     tools=[
         fetch_user_data,

@@ -22,7 +22,8 @@ db = SqliteDb(
 
 agent = Agent(
     name="calculator-agent",
-    model=OpenAIChat(id="gpt-4o-mini"),
+    # reasoning_effort="none": Chat Completions only allows tools on this model with reasoning off
+    model=OpenAIChat(id="gpt-6-luna", reasoning_effort="none"),
     description="You are a simple calculator assistant.",
     instructions=[
         "You help users with arithmetic.",

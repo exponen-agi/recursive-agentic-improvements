@@ -95,7 +95,7 @@ Why at the network layer: CrewAI changes which OpenAI SDK method it calls (for e
 
 ### Continuous Integration
 
-Every push and pull request runs all four showcases (non-`live` tests only) plus the installer's unit tests, across Ubuntu, macOS, and Windows, in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) — no repository secrets required, since the showcase tests use mocked model calls and the installer tests only touch temp directories. See the [Live Landing Page](https://cloudbloqavi.github.io/recursive-agentic-improvements/) or the diagram below for the pipeline shape:
+Every push and pull request runs all four showcases (non-`live` tests only) plus the installer's unit tests, across Ubuntu, macOS, and Windows, in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) — no repository secrets required, since the showcase tests use mocked model calls and the installer tests only touch temp directories. See the [Live Landing Page](https://exponen-agi.github.io/recursive-agentic-improvements/) or the diagram below for the pipeline shape:
 
 ```mermaid
 flowchart LR
