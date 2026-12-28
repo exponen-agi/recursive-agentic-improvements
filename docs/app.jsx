@@ -1,8 +1,8 @@
 /* global React, ReactDOM, LoopDiagram */
 const { useState, useRef } = React;
 
-const REPO = "https://github.com/cloudbloqavi/recursive-agentic-improvements";
-const INSTALL = "npx github:cloudbloqavi/recursive-agentic-improvements";
+const REPO = "https://github.com/exponen-agi/recursive-agentic-improvements";
+const INSTALL = "npx github:exponen-agi/recursive-agentic-improvements";
 
 /* ───────────────────── data ───────────────────── */
 const SKILLS = [

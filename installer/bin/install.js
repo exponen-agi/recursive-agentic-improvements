@@ -20,7 +20,7 @@ for (let i = 0; i < args.length; i++) {
     i++;
   } else if (args[i] === '--help' || args[i] === '-h') {
     console.log(`
-Usage: npx github:cloudbloqavi/recursive-agentic-improvements [target-dir] [--agent <name>]
+Usage: npx github:exponen-agi/recursive-agentic-improvements [target-dir] [--agent <name>]
 
 Options:
   --agent, -a   Target agentic AI environment (default: claude)
@@ -36,9 +36,9 @@ Supported agents:
   antigravity   Google Antigravity → .agents/rules/
 
 Examples:
-  npx github:cloudbloqavi/recursive-agentic-improvements
-  npx github:cloudbloqavi/recursive-agentic-improvements --agent cursor
-  npx github:cloudbloqavi/recursive-agentic-improvements /path/to/project --agent copilot
+  npx github:exponen-agi/recursive-agentic-improvements
+  npx github:exponen-agi/recursive-agentic-improvements --agent cursor
+  npx github:exponen-agi/recursive-agentic-improvements /path/to/project --agent copilot
 `);
     process.exit(0);
   } else if (!args[i].startsWith('-')) {
