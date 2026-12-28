@@ -1,6 +1,6 @@
 # Agno Research Assistant — Create New Agent
 
-<!-- Validated against: agno==2.9.0 — 2026-09-10 -->
+<!-- Validated against: agno==3.3.1 — 2026-12-13 -->
 
 Create a research-capable Agno agent that uses web search, knowledge bases, and structured reporting to answer complex questions.
 
@@ -121,14 +121,13 @@ Use a knowledge base when you have static documents the agent should reference:
 
 ```python
 # agents/<slug>/knowledge.py
-from agno.knowledge.pdf import PDFKnowledgeBase
-from agno.knowledge.text import TextKnowledgeBase
-from agno.vectordb.lancedb import LanceDb
-from agno.embedder.openai import OpenAIEmbedder
+# Agno 2.0+ uses one `Knowledge` class for all file types (PDF, text, URLs).
+from agno.knowledge.knowledge import Knowledge
+from agno.knowledge.embedder.openai import OpenAIEmbedder
+from agno.vectordb.lancedb import LanceDb  # pip install lancedb
 
 def get_knowledge_base():
-    return PDFKnowledgeBase(
-        path="data/docs/",
+    return Knowledge(
         vector_db=LanceDb(
             table_name="<slug>_kb",
             uri="tmp/<slug>_lancedb",
@@ -137,11 +136,11 @@ def get_knowledge_base():
     )
 ```
 
-Load the knowledge base once before first run:
+Load your documents once before the first run (file type is detected automatically):
 
 ```python
 kb = get_knowledge_base()
-kb.load(recreate=False)  # recreate=True to rebuild from scratch
+kb.insert(path="data/docs/")  # a whole folder, or one file such as data/docs/guide.pdf
 ```
 
 ---
