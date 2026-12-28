@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.14'",
@@ -423,7 +423,7 @@ wheels = [
 
 [[package]]
 name = "google-adk"
-version = "2.16.0"
+version = "2.17.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiosqlite" },
@@ -451,9 +451,9 @@ dependencies = [
     { name = "watchdog" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/00/5f/7e5eb17bbf6555196f09f28281c7b0f4f74e0092ea478f9c9ca58862b4ac/google_adk-2.16.0.tar.gz", hash = "sha256:7d00127ada2c303d18d61bf47687a8ea5b9beaf2b98aa96cbce7eb25680eee43", size = 4608991, upload-time = "2026-12-03T23:00:59.047Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0f/ff/43e4ab0b740f507d76b48b87959cd7c12d9648b11229323d10ee1339a594/google_adk-2.17.1.tar.gz", hash = "sha256:1876df5b9d355cf6368dddd11ae2f1e39876e256cf276483b5aa10a6d1cae8b1", size = 4691690, upload-time = "2026-12-17T23:28:19.015Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4d/4c/fcbbc3ec327b29b0abaabcbcc7c56235401c51fabac45db023a72c49bb52/google_adk-2.16.0-py3-none-any.whl", hash = "sha256:787d342fdea799895c5a4db64c648c7b6266ce571dc8e2ce2a3e95a725dcdeff", size = 5348597, upload-time = "2026-12-03T23:00:56.801Z" },
+    { url = "https://files.pythonhosted.org/packages/20/a2/968b797fb82321c098bac5d86ff6eff419dbef9f046530bf126ace0b95c1/google_adk-2.17.1-py3-none-any.whl", hash = "sha256:5c020ff3af8ae0a387794014e6e4683b022c0bfbfd813081dd09ef8c0a802f9f", size = 5435615, upload-time = "2026-12-17T23:28:16.387Z" },
 ]
 
 [[package]]
@@ -468,7 +468,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "google-adk", specifier = "==2.16.0" },
+    { name = "google-adk", specifier = "==2.17.1" },
     { name = "pytest" },
     { name = "pytest-asyncio" },
 ]
