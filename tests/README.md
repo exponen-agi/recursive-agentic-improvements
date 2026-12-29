@@ -13,10 +13,10 @@ Developers and collaborators can use these examples to:
 
 | Framework | Verified Version | Showcase Path | Run Command |
 |---|---|---|---|
-| **Agno** | 3.3.5 | `tests/agno/` | `python -m tests.agno.agent_test` |
-| **CrewAI** | 1.15.54 | `tests/crewai/` | `python -m tests.crewai.main` |
-| **LangGraph** | 1.3.5 | `tests/langgraph/` | `python -m tests.langgraph.run` |
-| **Google ADK** | 2.17.1 | `tests/google_adk/` | `python -m tests.google_adk.run` |
+| **Agno** | [see pin](agno/pyproject.toml) | `tests/agno/` | `python -m tests.agno.agent_test` |
+| **CrewAI** | [see pin](crewai/pyproject.toml) | `tests/crewai/` | `python -m tests.crewai.main` |
+| **LangGraph** | [see pin](langgraph/pyproject.toml) | `tests/langgraph/` | `python -m tests.langgraph.run` |
+| **Google ADK** | [see pin](google_adk/pyproject.toml) | `tests/google_adk/` | `python -m tests.google_adk.run` |
 
 ---
 
