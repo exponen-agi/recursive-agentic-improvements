@@ -123,10 +123,10 @@ An interactive version is on the [landing page](https://exponen-agi.github.io/re
 
 | Framework | Min version tested | Docs source | MCP URL | Key note |
 |---|---|---|---|---|
-| Agno | 3.3.5 | MCP + llms-full.txt | `https://docs.agno.com/mcp` | Use `Claude(id=...)` for Anthropic models; memory uses `SqliteDb` + `add_history_to_context=True` |
-| CrewAI | 1.15.54 | MCP + llms.txt | `https://docs.crewai.com/mcp` | `crewai create crew <slug> --classic` to scaffold (`--classic` gives the `crew.py` + YAML layout) |
-| LangGraph | 1.3.5 | MCP + llms.txt | `https://docs.langchain.com/mcp` | `create_react_agent` moved to `langchain.agents.create_agent` (V1.0+); tracing needs `LANGSMITH_API_KEY` |
-| Google ADK | 2.17.1 | Context7 (`/google/adk-python`) + WebFetch llms.txt | `https://mcp.context7.com/mcp` | `root_agent` must be defined in `agent.py`; no ADK-dedicated MCP server exists, so general-purpose Context7 is used |
+| Agno | [see pin](tests/agno/pyproject.toml) | MCP + llms-full.txt | `https://docs.agno.com/mcp` | Use `Claude(id=...)` for Anthropic models; memory uses `SqliteDb` + `add_history_to_context=True` |
+| CrewAI | [see pin](tests/crewai/pyproject.toml) | MCP + llms.txt | `https://docs.crewai.com/mcp` | `crewai create crew <slug> --classic` to scaffold (`--classic` gives the `crew.py` + YAML layout) |
+| LangGraph | [see pin](tests/langgraph/pyproject.toml) | MCP + llms.txt | `https://docs.langchain.com/mcp` | `create_react_agent` moved to `langchain.agents.create_agent` (V1.0+); tracing needs `LANGSMITH_API_KEY` |
+| Google ADK | [see pin](tests/google_adk/pyproject.toml) | Context7 (`/google/adk-python`) + WebFetch llms.txt | `https://mcp.context7.com/mcp` | `root_agent` must be defined in `agent.py`; no ADK-dedicated MCP server exists, so general-purpose Context7 is used |
 
 Reference guides for each framework live under [`docs/`](docs/):
 

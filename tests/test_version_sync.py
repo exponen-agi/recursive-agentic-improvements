@@ -1,22 +1,29 @@
-"""Checks that framework pins in tests/*/pyproject.toml match tests/README.md, CLAUDE.md and README.md."""
+"""Framework versions live only in tests/*/pyproject.toml. The docs tables link there instead of repeating them."""
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
-PKGS = {"agno": "Agno", "crewai": "CrewAI", "langgraph": "LangGraph", "google_adk": "Google ADK"}
+FRAMEWORKS = {  # tests/ folder -> (docs label, PyPI package)
+    "agno": ("Agno", "agno"),
+    "crewai": ("CrewAI", "crewai"),
+    "langgraph": ("LangGraph", "langgraph"),
+    "google_adk": ("Google ADK", "google-adk"),
+}
 
 
-def _pin(folder):
+@pytest.mark.parametrize("folder", FRAMEWORKS)
+def test_framework_is_pinned(folder):
     text = (ROOT / "tests" / folder / "pyproject.toml").read_text(encoding="utf-8")
-    return re.search(r'"[\w-]+==([\d.]+)"', text).group(1)
+    assert re.search(rf'"{FRAMEWORKS[folder][1]}==\d[^"]*"', text), f"pin {folder} with =="
 
 
-def test_pins_match_docs_tables():
-    readme = (ROOT / "tests" / "README.md").read_text(encoding="utf-8")
-    claude = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
-    root_readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    for folder, name in PKGS.items():
-        pin = _pin(folder)
-        assert re.search(rf"\*\*{name}\*\* \| {re.escape(pin)} \|", readme), f"tests/README.md out of sync: {name}"
-        assert re.search(rf"\| {name} \| {re.escape(pin)} \|", claude), f"CLAUDE.md out of sync: {name}"
-        assert re.search(rf"\| {name} \| {re.escape(pin)} \|", root_readme), f"README.md out of sync: {name}"
+@pytest.mark.parametrize("doc", ["README.md", "CLAUDE.md", "tests/README.md"])
+@pytest.mark.parametrize("folder", FRAMEWORKS)
+def test_docs_table_links_to_pin(doc, folder):
+    label = FRAMEWORKS[folder][0]
+    path = ROOT / doc
+    row = re.search(rf"^\| (?:\*\*)?{label}(?:\*\*)? \| \[see pin\]\(([^)]+)\) \|", path.read_text(encoding="utf-8"), re.M)
+    assert row, f"{doc}: the {label} row must link to the pin, not repeat the version number"
+    assert (path.parent / row.group(1)).resolve() == ROOT / "tests" / folder / "pyproject.toml"

@@ -589,14 +589,14 @@ Do not output running commentary ("Now I will search for tools…", "I have foun
 
 ## Supported Frameworks Reference
 
-Update this table whenever a framework is added, removed, or a minimum version changes.
+Update this table whenever a framework is added or removed. Versions live only in `tests/<framework>/pyproject.toml`; the table links there, so a version bump needs no table edit.
 
 | Framework | Min version tested | Docs source | MCP URL | Key note |
 |---|---|---|---|---|
-| Agno | 3.3.5 | MCP + llms-full.txt | `https://docs.agno.com/mcp` | Use `Claude(id=...)` for Anthropic models; Agno 3.0 renamed some toolkit/memory params but `SqliteDb` + `add_history_to_context` are unchanged (see its v2→v3 migration guide) |
-| CrewAI | 1.15.54 | MCP + llms.txt | `https://docs.crewai.com/mcp` | `crewai create crew <slug> --classic` to scaffold (`--classic` gives the `crew.py` + YAML layout) |
-| LangGraph | 1.3.5 | MCP + llms.txt | `https://docs.langchain.com/mcp` | `create_react_agent` moved to `langchain.agents.create_agent` (V1.0+); requires `LANGSMITH_API_KEY` for tracing |
-| Google ADK | 2.17.1 | Context7 (`/google/adk-python`) + WebFetch llms.txt | `https://mcp.context7.com/mcp` (general-purpose, no ADK-dedicated server exists) | `root_agent` must be defined in `agent.py`; ADK 1.0+ also supports the A2A (Agent2Agent) protocol natively for cross-framework agent-to-agent calls |
+| Agno | [see pin](tests/agno/pyproject.toml) | MCP + llms-full.txt | `https://docs.agno.com/mcp` | Use `Claude(id=...)` for Anthropic models; Agno 3.0 renamed some toolkit/memory params but `SqliteDb` + `add_history_to_context` are unchanged (see its v2→v3 migration guide) |
+| CrewAI | [see pin](tests/crewai/pyproject.toml) | MCP + llms.txt | `https://docs.crewai.com/mcp` | `crewai create crew <slug> --classic` to scaffold (`--classic` gives the `crew.py` + YAML layout) |
+| LangGraph | [see pin](tests/langgraph/pyproject.toml) | MCP + llms.txt | `https://docs.langchain.com/mcp` | `create_react_agent` moved to `langchain.agents.create_agent` (V1.0+); requires `LANGSMITH_API_KEY` for tracing |
+| Google ADK | [see pin](tests/google_adk/pyproject.toml) | Context7 (`/google/adk-python`) + WebFetch llms.txt | `https://mcp.context7.com/mcp` (general-purpose, no ADK-dedicated server exists) | `root_agent` must be defined in `agent.py`; ADK 1.0+ also supports the A2A (Agent2Agent) protocol natively for cross-framework agent-to-agent calls |
 
 **Frameworks evaluated and intentionally not included:** AutoGen (its upstream project is in maintenance mode after merging into Microsoft Agent Framework 1.0 — see the community fork AG2 if you specifically need that lineage) and smolagents / Pydantic AI (real adoption for small, single-file agents, but not yet at the multi-file scaffold parity this repo's skills assume). Re-evaluate against "Adding a New Framework" above if adoption data changes.
 
