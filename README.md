@@ -147,7 +147,7 @@ Run from inside your target project. Requires Node.js 22 or newer (Node 18 and 2
 
 ```bash
 # Claude Code (default) -> .claude/commands/
-npx github:cloudbloqavi/recursive-agentic-improvements
+npx github:exponen-agi/recursive-agentic-improvements
 ```
 
 Other agentic tools take `--agent <name>`:
@@ -163,7 +163,7 @@ Other agentic tools take `--agent <name>`:
 | `antigravity` | Google Antigravity | `.agents/rules/` |
 
 ```bash
-npx github:cloudbloqavi/recursive-agentic-improvements --agent cursor
+npx github:exponen-agi/recursive-agentic-improvements --agent cursor
 ```
 
 **From a local clone:**
