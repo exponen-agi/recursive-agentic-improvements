@@ -104,7 +104,7 @@ Each step is tried only when the one above it is unavailable or fails. Training 
 
 ```mermaid
 flowchart TD
-    A["1. MCP tool<br/>e.g. search_agno"] -->|unavailable or fails| B["2. Filesystem MCP<br/>e.g. query_docs_filesystem_agno"]
+    A["1. MCP tool<br/>e.g. search_docs"] -->|unavailable or fails| B["2. Filesystem MCP<br/>e.g. query_docs_filesystem"]
     B -->|unavailable or fails| C["3. WebFetch<br/>official llms.txt / llms-full.txt"]
     C -->|unavailable or fails| D["4. WebSearch<br/>site: filter on official docs"]
     D -->|unavailable or fails| E["5. Training data<br/>explicit warning to the user"]
@@ -185,18 +185,16 @@ Windows and more detail: [QUICKSTART.md](QUICKSTART.md#step-1-install-the-skills
 
 ## Set up documentation MCP servers
 
-Recommended, not required: without them the skills fall back to WebFetch and WebSearch. Add to `~/.claude/settings.json` (or the project's `.claude/settings.json`), then restart Claude Code:
+Recommended, not required: without them the skills fall back to WebFetch and WebSearch. Run these in a terminal (same commands on macOS, Linux, and Windows), then restart Claude Code:
 
-```json
-{
-  "mcpServers": {
-    "agno-docs":      { "type": "http", "url": "https://docs.agno.com/mcp" },
-    "langchain-docs": { "type": "http", "url": "https://docs.langchain.com/mcp" },
-    "crewai-docs":    { "type": "http", "url": "https://docs.crewai.com/mcp" },
-    "context7":       { "type": "http", "url": "https://mcp.context7.com/mcp" }
-  }
-}
+```bash
+claude mcp add --transport http --scope user agno-docs https://docs.agno.com/mcp
+claude mcp add --transport http --scope user langchain-docs https://docs.langchain.com/mcp
+claude mcp add --transport http --scope user crewai-docs https://docs.crewai.com/mcp
+claude mcp add --transport http --scope user context7 https://mcp.context7.com/mcp
 ```
+
+Check with `claude mcp list`. **Used our older instructions?** They put `mcpServers` in `settings.json`, which Claude Code does not read. See [where the config lives](QUICKSTART.md#where-mcp-servers-are-saved).
 
 Set an LLM API key in your project (for example `ANTHROPIC_API_KEY` or `GOOGLE_API_KEY`); see [`.env.example`](.env.example).
 

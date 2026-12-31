@@ -82,8 +82,8 @@ const PRINCIPLES = [
 ];
 
 const FALLBACK_STEPS = [
-  { t: "MCP tool", d: "e.g. search_agno — a live docs server built for that framework.", tone: "glow" },
-  { t: "Filesystem MCP", d: "e.g. query_docs_filesystem_agno — local, indexed docs.", tone: "cyan" },
+  { t: "MCP tool", d: "e.g. search_docs — a live docs server built for that framework.", tone: "glow" },
+  { t: "Filesystem MCP", d: "e.g. query_docs_filesystem — read the docs pages as files.", tone: "cyan" },
   { t: "WebFetch", d: "The framework's official llms-full.txt / llms.txt.", tone: "cyan" },
   { t: "WebSearch", d: "Site-filtered search on the official docs domain.", tone: "warn" },
   { t: "Training data", d: "Last resort only — the skill must warn you first.", tone: "danger" },

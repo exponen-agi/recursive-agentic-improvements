@@ -122,31 +122,36 @@ Ensure you set:
 - `ANTHROPIC_API_KEY` (or `OPENAI_API_KEY` / `GOOGLE_API_KEY`)
 
 ### Step 3: Set Up MCP Documentation Servers (Highly Recommended)
-To allow Claude Code to inspect the latest framework documentation live, add the MCP servers to your global config (`~/.claude/settings.json` on macOS/Linux, `%USERPROFILE%\.claude\settings.json` on Windows) or project config (`.claude/settings.json`):
+An MCP server gives Claude Code a new tool. These four let it search the latest framework docs. Run the commands in a terminal. They are the same on macOS, Linux, and Windows:
 
-```json
-{
-  "mcpServers": {
-    "agno-docs": {
-      "type": "http",
-      "url": "https://docs.agno.com/mcp"
-    },
-    "langchain-docs": {
-      "type": "http",
-      "url": "https://docs.langchain.com/mcp"
-    },
-    "crewai-docs": {
-      "type": "http",
-      "url": "https://docs.crewai.com/mcp"
-    },
-    "context7": {
-      "type": "http",
-      "url": "https://mcp.context7.com/mcp"
-    }
-  }
-}
+```bash
+claude mcp add --transport http --scope user agno-docs https://docs.agno.com/mcp
+claude mcp add --transport http --scope user langchain-docs https://docs.langchain.com/mcp
+claude mcp add --transport http --scope user crewai-docs https://docs.crewai.com/mcp
+claude mcp add --transport http --scope user context7 https://mcp.context7.com/mcp
 ```
-*Restart Claude Code after saving the config.* `context7` is a general-purpose docs MCP — it's what covers Google ADK, since ADK has no dedicated MCP server of its own.
+
+Check that it worked. Each server should show `Connected`:
+```bash
+claude mcp list
+```
+
+*Restart Claude Code after adding the servers.* `context7` is a general-purpose docs MCP — it's what covers Google ADK, since ADK has no dedicated MCP server of its own.
+
+#### Where MCP servers are saved
+
+```mermaid
+flowchart LR
+    A["claude mcp add"] -->|"--scope user"| B["~/.claude.json<br/>you, in all projects"]
+    A -->|"--scope project"| C[".mcp.json in the project<br/>your whole team, via git"]
+    B --> D["Claude Code loads the server"]
+    C --> D
+    E["mcpServers inside<br/>settings.json"] -. "not read" .-> D
+```
+
+On Windows, `~/.claude.json` is `%USERPROFILE%\.claude.json`.
+
+**Did you follow an older version of this guide?** It told you to put `mcpServers` in `settings.json`. Claude Code does not read servers from that file, so they never loaded. Delete that block and run the commands above.
 
 ---
 
