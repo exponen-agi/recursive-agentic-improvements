@@ -15,6 +15,9 @@ REMOVED = {
     "from agno.knowledge.pdf ": "from agno.knowledge.knowledge import Knowledge  (Agno 2.0+)",
     "from agno.knowledge.text ": "from agno.knowledge.knowledge import Knowledge  (Agno 2.0+)",
     "PDFKnowledgeBase": "Knowledge(...) + knowledge.insert(path=...)  (Agno 2.0+)",
+    "import LongTermMemory": "from crewai import Memory  (one unified class)",
+    "crewai.memory.storage.ltm_sqlite_storage": "Memory(storage=\"path/to/folder\")",
+    "long_term_memory=LongTermMemory(": "memory=Memory(...)  (the old argument is ignored without an error)",
     "from langgraph.constants import Send": "from langgraph.types import Send  (LangGraph 1.0+)",
 }
 

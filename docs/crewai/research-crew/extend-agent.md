@@ -1,6 +1,6 @@
 # CrewAI Research Crew — Extend Agent
 
-<!-- Validated against: crewai==1.15.17 — 2026-09-10 -->
+<!-- Validated against: crewai==1.15.54 — 2026-12-31 (memory snippet); crewai==1.15.17 — 2026-09-10 (rest) -->
 
 Add new agents, tools, or capabilities to a CrewAI research crew.
 
@@ -104,8 +104,7 @@ Remove `agent:` assignments from tasks.yaml — the manager decides which agent 
 ### Extension C — Add Long-Term Memory
 
 ```python
-from crewai.memory import LongTermMemory
-from crewai.memory.storage.ltm_sqlite_storage import LTMSQLiteStorage
+from crewai import Memory
 
 @crew
 def crew(self) -> Crew:
@@ -113,12 +112,13 @@ def crew(self) -> Crew:
         agents=self.agents,
         tasks=self.tasks,
         process=Process.sequential,
-        memory=True,
-        long_term_memory=LongTermMemory(
-            storage=LTMSQLiteStorage(db_path="./memory/<crew-slug>.db")
-        ),
+        memory=Memory(storage="./memory/<crew-slug>"),  # a folder, kept between runs
     )
 ```
+
+CrewAI now has one `Memory` class. It replaced `LongTermMemory`, `ShortTermMemory` and `EntityMemory`. Do not pass the old `long_term_memory=` argument: CrewAI ignores it without an error.
+
+By default `Memory` calls OpenAI, so it needs `OPENAI_API_KEY` even when your agents use another provider. To change this, pass `llm=` and `embedder=` to `Memory(...)`.
 
 ---
 
