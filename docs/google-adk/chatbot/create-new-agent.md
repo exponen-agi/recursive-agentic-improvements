@@ -1,6 +1,6 @@
 # Google ADK Chatbot — Create New Agent
 
-<!-- Validated against: google-adk==2.15.1 — 2026-12-24 (model names, sub-agent, MCP and LiteLLM snippets) -->
+<!-- Validated against: google-adk==2.15.1 — 2026-12-24 (model names, sub-agent, MCP and LiteLLM snippets); google-adk==2.17.1 — 2026-12-31 (Python version) -->
 
 Create a stateful conversational agent using Google's Agent Development Kit (ADK). ADK is optimised for Gemini models but supports any provider through LiteLLM.
 
@@ -10,7 +10,7 @@ Create a stateful conversational agent using Google's Agent Development Kit (ADK
 
 - `pip install google-adk`
 - `GOOGLE_API_KEY` is set (for Gemini) or another provider key.
-- Python 3.9+.
+- Python 3.11+.
 - Optional: `adk` CLI installed — `pip install google-adk[cli]`
 
 ---

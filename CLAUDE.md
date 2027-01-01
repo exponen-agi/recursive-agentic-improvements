@@ -119,8 +119,8 @@ Every skill must gate code generation behind a user-confirmed Research Report an
 Every skill that touches framework-specific APIs must implement the full fallback chain in order:
 
 ```
-1. MCP tool          (e.g., search_agno, search_docs_by_lang_chain)
-2. Filesystem MCP    (e.g., query_docs_filesystem_agno)
+1. MCP tool          (e.g., search_docs, search_docs_by_lang_chain)
+2. Filesystem MCP    (e.g., query_docs_filesystem)
 3. WebFetch          (e.g., WebFetch https://docs.agno.com/llms-full.txt)
 4. WebSearch         (with site: filter on official docs domain)
 5. Training data     — warn the user explicitly before using this path
@@ -132,7 +132,7 @@ Never skip to training data when any of the steps above can be attempted. Never 
 
 ```mermaid
 flowchart TD
-    A["Step 1: MCP tool\n(e.g. search_agno)"] -->|unavailable or fails| B["Step 2: Filesystem MCP\n(e.g. query_docs_filesystem_agno)"]
+    A["Step 1: MCP tool\n(e.g. search_docs)"] -->|unavailable or fails| B["Step 2: Filesystem MCP\n(e.g. query_docs_filesystem)"]
     B -->|unavailable or fails| C["Step 3: WebFetch\n(official llms-full.txt / llms.txt)"]
     C -->|unavailable or fails| D["Step 4: WebSearch\n(site: filter on official docs domain)"]
     D -->|unavailable or fails| E["Step 5: Training data\nMUST warn the user before using this"]
@@ -239,36 +239,20 @@ This repo has no runtime dependencies. The skills are Markdown files that Claude
 - A separate test project with at least one target framework installed (do not test inside this repo)
 - A valid LLM API key (`ANTHROPIC_API_KEY`, `GOOGLE_API_KEY`, or equivalent)
 
-**Recommended: MCP servers for live docs.** Add to `~/.claude/settings.json`:
+**Recommended: MCP servers for live docs.** Run in a terminal (Claude Code does not read `mcpServers` from `settings.json`):
 
-```json
-{
-  "mcpServers": {
-    "agno-docs": {
-      "type": "http",
-      "url": "https://docs.agno.com/mcp"
-    },
-    "langchain-docs": {
-      "type": "http",
-      "url": "https://docs.langchain.com/mcp"
-    },
-    "crewai-docs": {
-      "type": "http",
-      "url": "https://docs.crewai.com/mcp"
-    },
-    "context7": {
-      "type": "http",
-      "url": "https://mcp.context7.com/mcp"
-    }
-  }
-}
+```bash
+claude mcp add --transport http --scope user agno-docs https://docs.agno.com/mcp
+claude mcp add --transport http --scope user langchain-docs https://docs.langchain.com/mcp
+claude mcp add --transport http --scope user crewai-docs https://docs.crewai.com/mcp
+claude mcp add --transport http --scope user context7 https://mcp.context7.com/mcp
 ```
 
 `context7` is a general-purpose docs MCP (library ID `/google/adk-python`) and is the recommended way to cover Google ADK, which has no dedicated docs MCP server of its own.
 
 Restart Claude Code after adding MCP servers.
 
-**Discovering MCP servers for a new framework:** check the official [MCP Registry](https://registry.modelcontextprotocol.io) first — it is the community-maintained, searchable index of public MCP servers (launched Sept 2025) and is faster to check than guessing a docs-site URL. Only fall back to a manual `llms.txt`/`llms-full.txt` search when the registry has no entry for the framework. The registry has grown quickly and includes entries that are dead or unmaintained — before wiring a server into `.claude/settings.json`, confirm it actually responds (a real tool call, or its docs/health page), not just that it is listed.
+**Discovering MCP servers for a new framework:** check the official [MCP Registry](https://registry.modelcontextprotocol.io) first — it is the community-maintained, searchable index of public MCP servers (launched Sept 2025) and is faster to check than guessing a docs-site URL. Only fall back to a manual `llms.txt`/`llms-full.txt` search when the registry has no entry for the framework. The registry has grown quickly and includes entries that are dead or unmaintained — before adding a server with `claude mcp add`, confirm it actually responds (a real tool call, or its docs/health page), not just that it is listed.
 
 **No build step, no linter, no test runner for this repo itself.** Testing is end-to-end: install the skill into a live project and run it.
 

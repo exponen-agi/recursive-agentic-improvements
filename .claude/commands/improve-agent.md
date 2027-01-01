@@ -76,21 +76,18 @@ For the chosen framework, attempt to call the MCP tool below. If available, use 
 
 | Framework | MCP tool to try |
 |---|---|
-| Agno | `search_agno` or `query_docs_filesystem_agno` |
+| Agno | `search_docs` or `query_docs_filesystem` (server `agno-docs`) |
 | LangGraph | `search_docs_by_lang_chain` or `query_docs_filesystem_docs_by_lang_chain` |
 | Google ADK | Context7 MCP tool (library `/google/adk-python`), then WebFetch `https://google.github.io/adk-docs/llms.txt` |
-| CrewAI | `search_crewai` MCP tool, then WebFetch `https://docs.crewai.com/llms.txt` |
+| CrewAI | `search_crew_ai` or `query_docs_filesystem_crew_ai`, then WebFetch `https://docs.crewai.com/llms.txt` |
 
 **If the Agno MCP tool is not available**, output:
 ```
 ⚠ Agno docs MCP not detected.
   Fix diagnostics may use outdated Agno APIs.
-  To enable: add to .claude/settings.json under "mcpServers":
+  To enable, run in a terminal:
 
-    "agno-docs": {
-      "type": "http",
-      "url": "https://docs.agno.com/mcp"
-    }
+    claude mcp add --transport http --scope user agno-docs https://docs.agno.com/mcp
 
   Then restart Claude Code. Continuing without live docs.
 ```
@@ -99,12 +96,9 @@ For the chosen framework, attempt to call the MCP tool below. If available, use 
 ```
 ⚠ LangChain/LangGraph docs MCP not detected.
   Fix suggestions may use outdated LangGraph/LangSmith APIs.
-  To enable: add to .claude/settings.json under "mcpServers":
+  To enable, run in a terminal:
 
-    "langchain-docs": {
-      "type": "http",
-      "url": "https://docs.langchain.com/mcp"
-    }
+    claude mcp add --transport http --scope user langchain-docs https://docs.langchain.com/mcp
 
   Then restart Claude Code. Continuing without live docs.
 ```
@@ -113,12 +107,9 @@ For the chosen framework, attempt to call the MCP tool below. If available, use 
 ```
 ⚠ CrewAI docs MCP not detected.
   Fix suggestions may use outdated CrewAI APIs.
-  To enable: add to .claude/settings.json under "mcpServers":
+  To enable, run in a terminal:
 
-    "crewai-docs": {
-      "type": "http",
-      "url": "https://docs.crewai.com/mcp"
-    }
+    claude mcp add --transport http --scope user crewai-docs https://docs.crewai.com/mcp
 
   Then restart Claude Code. Falling back to WebFetch docs.
 ```
@@ -127,12 +118,9 @@ For the chosen framework, attempt to call the MCP tool below. If available, use 
 ```
 ⚠ Context7 docs MCP not detected (this is the general-purpose MCP that covers Google ADK).
   Fix diagnostics may use outdated Google ADK APIs.
-  To enable: add to .claude/settings.json under "mcpServers":
+  To enable, run in a terminal:
 
-    "context7": {
-      "type": "http",
-      "url": "https://mcp.context7.com/mcp"
-    }
+    claude mcp add --transport http --scope user context7 https://mcp.context7.com/mcp
 
   Then restart Claude Code. Falling back to WebFetch docs.
 ```

@@ -8,6 +8,7 @@ os.environ["OPENAI_API_KEY"] = "mock-key"
 # Keep the offline test suite hermetic: no telemetry calls to telemetry.crewai.com
 os.environ["CREWAI_DISABLE_TELEMETRY"] = "true"
 
+from crewai import Crew, Memory
 from tests.crewai.crew import SimpleCrew
 
 @pytest.fixture
@@ -51,6 +52,13 @@ def test_crewai_task_context(crew_instance):
     assert research_task is not None
     assert write_task is not None
     assert write_task.context == [research_task]
+
+@pytest.mark.static
+def test_crewai_custom_memory(crew_instance, tmp_path):
+    """The memory snippet in docs/crewai/research-crew/extend-agent.md builds a valid crew."""
+    memory = Memory(storage=str(tmp_path / "memory"))
+    crew = Crew(agents=crew_instance.agents, tasks=crew_instance.tasks, memory=memory)
+    assert crew.memory is memory
 
 class FakeOpenAI:
     """Offline stand-in for the OpenAI HTTP API.

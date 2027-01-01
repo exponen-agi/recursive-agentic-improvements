@@ -53,10 +53,10 @@ Try each in order for the chosen framework — use the first that succeeds:
 
 | Framework | Try first | Try second | Fallback |
 |---|---|---|---|
-| Agno | `search_agno` MCP tool | `query_docs_filesystem_agno` MCP tool | `WebFetch https://docs.agno.com/llms-full.txt` |
+| Agno | `search_docs` MCP tool (server `agno-docs`) | `query_docs_filesystem` MCP tool (server `agno-docs`) | `WebFetch https://docs.agno.com/llms-full.txt` |
 | LangGraph | `search_docs_by_lang_chain` MCP tool | `query_docs_filesystem_docs_by_lang_chain` MCP tool | `WebFetch https://langchain-ai.github.io/langgraph/llms.txt` |
 | Google ADK | Context7 MCP tool (library `/google/adk-python`) | `WebFetch https://google.github.io/adk-docs/llms.txt` | `WebSearch "google adk [capability]"` |
-| CrewAI | `search_crewai` MCP tool | `WebFetch https://docs.crewai.com/llms.txt` | `WebSearch "crewai [capability]"` |
+| CrewAI | `search_crew_ai` MCP tool | `query_docs_filesystem_crew_ai` MCP tool | `WebFetch https://docs.crewai.com/llms.txt`, then `WebSearch "crewai [capability]"` |
 
 Google ADK has no framework-dedicated MCP server. Context7 is a general-purpose docs MCP that covers it — try it before falling back to WebFetch.
 
@@ -70,11 +70,11 @@ The MCP spec's 2026-07-28 revision moved the default transport to stateless stre
   /extend-agent relies heavily on current API docs — generated code may use
   outdated class names, import paths, or parameter signatures.
 
-  To fix: add MCP server to .claude/settings.json:
-    Agno:    "agno-docs":     { "type": "http", "url": "https://docs.agno.com/mcp" }
-    LangGraph: "langchain-docs": { "type": "http", "url": "https://docs.langchain.com/mcp" }
-    CrewAI:  "crewai-docs":   { "type": "http", "url": "https://docs.crewai.com/mcp" }
-    Google ADK: "context7":   { "type": "http", "url": "https://mcp.context7.com/mcp" }
+  To fix: add the docs MCP server in a terminal, then restart Claude Code:
+    Agno:       claude mcp add --transport http --scope user agno-docs https://docs.agno.com/mcp
+    LangGraph:  claude mcp add --transport http --scope user langchain-docs https://docs.langchain.com/mcp
+    CrewAI:     claude mcp add --transport http --scope user crewai-docs https://docs.crewai.com/mcp
+    Google ADK: claude mcp add --transport http --scope user context7 https://mcp.context7.com/mcp
 
   Continue without live docs (verify all generated imports manually)?
 ```

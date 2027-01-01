@@ -71,10 +71,10 @@ Check which documentation sources are available. Try each in order — use the f
 
 | Framework | Try first | Try second | Fallback |
 |---|---|---|---|
-| Agno | `search_agno` MCP tool | `query_docs_filesystem_agno` MCP tool | `WebFetch https://docs.agno.com/llms-full.txt` |
+| Agno | `search_docs` MCP tool (server `agno-docs`) | `query_docs_filesystem` MCP tool (server `agno-docs`) | `WebFetch https://docs.agno.com/llms-full.txt` |
 | LangGraph | `search_docs_by_lang_chain` MCP tool | `query_docs_filesystem_docs_by_lang_chain` MCP tool | `WebFetch https://langchain-ai.github.io/langgraph/llms.txt` |
 | Google ADK | Context7 MCP tool (`resolve-library-id` → `query-docs`, library `/google/adk-python`) | `WebFetch https://google.github.io/adk-docs/llms.txt` | `WebSearch "google adk site:google.github.io/adk-docs"` |
-| CrewAI | `search_crewai` MCP tool | `WebFetch https://docs.crewai.com/llms.txt` | `WebSearch "crewai site:docs.crewai.com"` |
+| CrewAI | `search_crew_ai` MCP tool | `query_docs_filesystem_crew_ai` MCP tool | `WebFetch https://docs.crewai.com/llms.txt`, then `WebSearch "crewai site:docs.crewai.com"` |
 
 Record which source is available — you will use it throughout Phase 1 Research.
 
@@ -88,19 +88,19 @@ The MCP spec's 2026-07-28 revision moved the default transport to stateless stre
 ```
 ⚠ No documentation source available for [framework].
   Generated code will be based on training data and may use outdated APIs.
-  Strongly recommended: add MCP server to .claude/settings.json:
+  Strongly recommended: add the docs MCP server in a terminal, then restart Claude Code:
 
   Agno:
-    "agno-docs": { "type": "http", "url": "https://docs.agno.com/mcp" }
+    claude mcp add --transport http --scope user agno-docs https://docs.agno.com/mcp
 
   LangGraph / LangChain:
-    "langchain-docs": { "type": "http", "url": "https://docs.langchain.com/mcp" }
+    claude mcp add --transport http --scope user langchain-docs https://docs.langchain.com/mcp
 
   CrewAI:
-    "crewai-docs": { "type": "http", "url": "https://docs.crewai.com/mcp" }
+    claude mcp add --transport http --scope user crewai-docs https://docs.crewai.com/mcp
 
   Google ADK (no dedicated server — Context7 covers it generally):
-    "context7": { "type": "http", "url": "https://mcp.context7.com/mcp" }
+    claude mcp add --transport http --scope user context7 https://mcp.context7.com/mcp
 
   Continuing — manually verify all imports against your installed version.
 ```

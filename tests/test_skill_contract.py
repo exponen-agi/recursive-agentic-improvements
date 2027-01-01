@@ -99,3 +99,37 @@ OPENAI_SHOWCASES = ["agno/agent_test.py", "langgraph/agent.py", "crewai/config/a
 @pytest.mark.parametrize("name", OPENAI_SHOWCASES)
 def test_showcase_does_not_use_retired_openai_model(name):
     assert "gpt-4o" not in _text(ROOT / "tests" / name), "gpt-4o models shut down on 2027-01-14; use gpt-6-luna"
+
+
+# Tool names as listed by each live docs server (JSON-RPC tools/list), checked 2026-12-31.
+OLD_MCP_TOOLS = re.compile(r"\b(?:search_agno|query_docs_filesystem_agno|search_crewai)\b")
+MCP_TOOLS = ["search_docs", "query_docs_filesystem", "search_crew_ai", "query_docs_filesystem_crew_ai",
+             "search_docs_by_lang_chain", "query_docs_filesystem_docs_by_lang_chain"]
+MCP_SERVERS = {
+    "agno-docs": "https://docs.agno.com/mcp",
+    "langchain-docs": "https://docs.langchain.com/mcp",
+    "crewai-docs": "https://docs.crewai.com/mcp",
+    "context7": "https://mcp.context7.com/mcp",
+}
+SETUP_FILES = [*SKILLS, ROOT / "README.md", ROOT / "QUICKSTART.md", ROOT / "CLAUDE.md"]
+
+
+@pytest.mark.parametrize("skill", SKILLS, ids=lambda p: p.name)
+def test_skill_uses_real_mcp_tool_names(skill):
+    text = _text(skill)
+    for name in MCP_TOOLS:
+        assert f"`{name}`" in text, f"{skill.name} is missing the MCP tool {name}"
+
+
+@pytest.mark.parametrize("path", [*SETUP_FILES, ROOT / "docs" / "app.jsx"], ids=lambda p: p.name)
+def test_no_old_mcp_tool_names(path):
+    assert not OLD_MCP_TOOLS.findall(_text(path))
+
+
+@pytest.mark.parametrize("path", SETUP_FILES, ids=lambda p: p.name)
+def test_mcp_setup_uses_claude_mcp_add(path):
+    # Claude Code does not read mcpServers from settings.json: https://code.claude.com/docs/en/mcp
+    text = _text(path)
+    for name, url in MCP_SERVERS.items():
+        assert f"claude mcp add --transport http --scope user {name} {url}" in text
+    assert '"type": "http"' not in text, "show the claude mcp add command, not a JSON block"
